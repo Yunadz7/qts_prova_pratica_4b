@@ -9,4 +9,27 @@
 #          teto maximo de 60.0 reais (Fase Novo Red), implemente a regra
 #          (Fase Novo Green) e refatore com dicionario (Fase Novo Refactor).
 # ==============================================================================
+def test_dias_zero():
+    assert calcular_multa_atraso(0) == 0.0
 
+def test_um_dia():
+    assert calcular_multa_atraso(1) == 1.50
+
+def test_quatro_dias():
+    assert calcular_multa_atraso(4) == 6.0
+
+
+def test_sete_dias():
+    assert calcular_multa_atraso(7) == 10.50
+
+
+def test_oito_dias():
+    assert calcular_multa_atraso(8) == 29.0
+
+
+def test_dez_dias():
+    assert calcular_multa_atraso(10) == 35.0
+
+
+def test_dias_negativos():
+    assert calcular_multa_atraso(-1) == 0.0
