@@ -34,3 +34,9 @@ def test_dez_dias():
 
 def test_dias_negativos():
     assert calcular_multa_atraso(-1) == 0.0
+
+
+def calcular_multa_atraso(
+    dias_atraso: int,
+    perfil_leitor: str = "aluno"
+) -> float
