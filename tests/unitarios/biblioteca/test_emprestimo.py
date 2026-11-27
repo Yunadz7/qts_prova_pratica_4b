@@ -36,7 +36,17 @@ def test_dias_negativos():
     assert calcular_multa_atraso(-1) == 0.0
 
 
-def calcular_multa_atraso(
-    dias_atraso: int,
-    perfil_leitor: str = "aluno"
-) -> float
+def test_desconto_professor():
+    assert calcular_multa_atraso(4, "professor") == 3.0
+
+
+def test_professor_com_espacos_e_maiusculas():
+    assert calcular_multa_atraso(4, " PROFESSOR ") == 3.0
+
+
+def test_desconto_funcionario():
+    assert calcular_multa_atraso(10, "funcionario") == 28.0
+
+
+def test_teto_maximo():
+    assert calcular_multa_atraso(25, "aluno") == 60.0
