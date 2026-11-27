@@ -1,8 +1,17 @@
+
+LIMITE_ATRASO_LEVE = 7
+VALOR_DIARIA_LEVE = 1.50
+VALOR_DIARIA_GRAVE = 3.00
+TAXA_FIXA_GRAVE = 5.00
+
 def calcular_multa_atraso(dias_atraso):
     if dias_atraso <= 0:
         return 0.0
-    elif dias_atraso <= 7:
-        return round (dias_atraso * 1.50, 2)
+    
+    elif dias_atraso <= LIMITE_ATRASO_LEVE:
+        valor = dias_atraso * VALOR_DIARIA_LEVE
 
     else:
-        return round(dias_atraso * 3.00 + 5.00, 2)
+        valor = dias_atraso * VALOR_DIARIA_GRAVE + TAXA_FIXA_GRAVE
+    return round(valor, 2)
+
